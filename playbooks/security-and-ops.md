@@ -1,12 +1,12 @@
-# Security & Operations Reality
+# Security & Operations Reality (`ctx/offline-first-low-bandwidth`)
 
 ## 1. Access Control & Approvals
-- **Default Choice:** 1 peer PR approval required before merging to `main`; branch protection enabled.
-- **Secrets Management:** Cloud secret manager injected at runtime; `.env` never committed.
+- **Flipped Choice:** Device-level encryption at rest + server re-verification of permissions upon sync reconnect.
+- **Secrets Management:** Never embed static API secrets in offline client bundles; use scoped per-device sync tokens.
 
 ## 2. Data & Audit Trail
-- **Default Choice:** Standard application logs retained 30–90 days; soft-delete flags on user records.
+- **Flipped Choice:** Every offline mutation carries a client UUID, logical clock timestamp, and idempotency key to prevent duplicate charges or lost edits.
 
 ## 3. Incident Response
-- **Default Choice:** Automated PagerDuty/Slack alerts on 5xx spikes >1% and database CPU >85%.
-- **Testing:** Unit + integration tests against a shared ephemeral Postgres container in CI.
+- **Flipped Choice:** Automated conflict-resolution tests simulating dropped packets, out-of-order syncs, and stale clients.
+- **Testing:** Mandatory Chrome/Playwright throttling tests (`Slow 3G` + `Offline toggle`) in CI before release.

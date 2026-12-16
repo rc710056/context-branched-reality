@@ -1,13 +1,38 @@
 {
   "schema_version": "1.0.0",
-  "branch": "main",
-  "title": "Baseline Funded SaaS Team",
+  "branch": "ctx/offline-first-low-bandwidth",
+  "title": "Offline-First · 2G/3G Intermittent Connectivity",
   "constraints": {
-    "team_size": "4-8 engineers",
-    "monthly_infra_budget_usd": 1200,
-    "network_assumption": "Reliable broadband (low latency, always online)",
-    "compliance_tier": "Standard commercial SaaS (GDPR/basic SOC2-ready)",
-    "on_call_capacity": "Rotating 4-person weekday + alert escalation"
+    "team_size": "2-5 engineers",
+    "monthly_infra_budget_usd": 200,
+    "network_assumption": "Intermittent 2G/3G, high packet loss, offline stretches up to 48 hours",
+    "compliance_tier": "Local-device privacy & resilient sync",
+    "on_call_capacity": "Sync queue monitoring & conflict telemetry"
   },
-  "flipped_rules": []
+  "flipped_rules": [
+    {
+      "area": "Client State & Sync",
+      "baseline_rule": "Live SSR/SPA fetching JSON from server on every screen",
+      "flipped_rule": "Local-First IndexedDB / SQLite on device with optimistic writes & background delta sync",
+      "why_context_forces_flip": "Waiting on a server round-trip in a tunnel or rural 2G zone freezes the app completely."
+    },
+    {
+      "area": "Bundle & Assets",
+      "baseline_rule": "Standard modern SPA + external web fonts + hero media",
+      "flipped_rule": "Hard <50KB initial gzipped JS budget, system fonts only, zero blocking external CDNs",
+      "why_context_forces_flip": "A 1.5MB JS bundle takes 25+ seconds and often fails mid-download on unstable 2G."
+    },
+    {
+      "area": "Auth & Sessions",
+      "baseline_rule": "Short-lived 15-minute access tokens requiring live refresh",
+      "flipped_rule": "Long-lived offline cryptographic session tokens with local PIN/biometric unlock",
+      "why_context_forces_flip": "Logging a field worker out because they have no cell signal makes the app unusable."
+    },
+    {
+      "area": "API Writes",
+      "baseline_rule": "Standard POST/PUT requests",
+      "flipped_rule": "Idempotency keys on every queued mutation + deterministic Last-Write-Wins or CRDT merge",
+      "why_context_forces_flip": "Flaky connections retry requests 3-5 times; without idempotency keys, records duplicate."
+    }
+  ]
 }

@@ -1,12 +1,12 @@
-# Launch & Distribution Reality
+# Launch & Distribution Reality (`ctx/offline-first-low-bandwidth`)
 
 ## 1. Release Cadence
-- **Default Choice:** Continuous deployment to `staging`, automated end-to-end smoke suite, then promotion to `production` multiple times per week.
+- **Flipped Choice:** Staged PWA/Service Worker rollouts with explicit "Update Ready — Reload When Convenient" prompts (never force-reload mid-offline work).
 
 ## 2. Pricing & Billing
-- **Default Choice:** Subscription tiers via Stripe Billing + webhooks + self-serve customer portal.
-- **Precision:** Standard currency formatting with Stripe-hosted tax and invoice handling.
+- **Flipped Choice:** Support local payment rails + grace periods when offline devices cannot verify subscription renewal for 7 days.
+- **Precision:** Cache entitlement state locally with signed expiry timestamps.
 
 ## 3. Analytics & Feedback
-- **Default Choice:** Product analytics SDK (PostHog / Amplitude) tracking funnel conversion and feature retention.
-- **Customer Support:** Shared support inbox (Intercom / HelpScout) staffed during business hours.
+- **Flipped Choice:** Strip heavy third-party analytics SDKs completely—batch minimal privacy-safe usage counters only on Wi-Fi/good signal.
+- **Customer Support:** Built-in "Export Diagnostic Bundle" file users can share over WhatsApp/SMS when stuck.
