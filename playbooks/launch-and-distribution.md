@@ -1,12 +1,12 @@
-# Launch & Distribution Reality
+# Launch & Distribution Reality (`ctx/solo-zero-budget`)
 
 ## 1. Release Cadence
-- **Default Choice:** Continuous deployment to `staging`, automated end-to-end smoke suite, then promotion to `production` multiple times per week.
+- **Flipped Choice:** Ship directly from `main` after passing local tests—skip maintaining a separate paid `staging` environment.
 
 ## 2. Pricing & Billing
-- **Default Choice:** Subscription tiers via Stripe Billing + webhooks + self-serve customer portal.
-- **Precision:** Standard currency formatting with Stripe-hosted tax and invoice handling.
+- **Flipped Choice:** Pay-as-you-go Checkout links (Stripe Payment Links / LemonSqueezy) with zero custom billing portal code until >20 paying customers.
+- **Precision:** Simple one-time or single-tier pricing to minimize tax/support edge cases.
 
 ## 3. Analytics & Feedback
-- **Default Choice:** Product analytics SDK (PostHog / Amplitude) tracking funnel conversion and feature retention.
-- **Customer Support:** Shared support inbox (Intercom / HelpScout) staffed during business hours.
+- **Flipped Choice:** Zero-cookie server-side hit counter or Plausible/Umami free self-hosted tier.
+- **Customer Support:** Public GitHub Issues + self-serve troubleshooting FAQ (never promise live chat as a solo builder).

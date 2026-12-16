@@ -1,12 +1,12 @@
-# Security & Operations Reality
+# Security & Operations Reality (`ctx/solo-zero-budget`)
 
 ## 1. Access Control & Approvals
-- **Default Choice:** 1 peer PR approval required before merging to `main`; branch protection enabled.
-- **Secrets Management:** Cloud secret manager injected at runtime; `.env` never committed.
+- **Flipped Choice:** Automated CI (`verify` + tests) acts as your required reviewer; never skip CI even when working solo.
+- **Secrets Management:** Platform environment variables (zero paid vault services).
 
 ## 2. Data & Audit Trail
-- **Default Choice:** Standard application logs retained 30–90 days; soft-delete flags on user records.
+- **Flipped Choice:** Daily automated SQLite snapshot + 7-day retention; avoid storing sensitive PII you don't strictly need.
 
 ## 3. Incident Response
-- **Default Choice:** Automated PagerDuty/Slack alerts on 5xx spikes >1% and database CPU >85%.
-- **Testing:** Unit + integration tests against a shared ephemeral Postgres container in CI.
+- **Flipped Choice:** No 3 AM PagerDuty—configure auto-restart on crash + static fallback maintenance page.
+- **Testing:** Fast local SQLite/unit tests running in <2 seconds before every push.

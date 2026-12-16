@@ -1,17 +1,17 @@
-# Architecture & Infrastructure Reality
+# Architecture & Infrastructure Reality (`ctx/solo-zero-budget`)
 
 ## 1. Primary Database & Storage
-- **Default Choice:** Managed PostgreSQL (e.g., RDS / Neon / Supabase Pro) with automated daily snapshots and read replicas when needed.
-- **Why here:** With 4–8 devs and a `$1,200/mo` infra budget, paying for managed failover saves engineering hours.
-- **Schema Migrations:** Run zero-downtime forward-only SQL migrations in CI before deploying app containers.
+- **Flipped Choice:** Embedded SQLite in WAL mode on local disk + continuous Litestream replication to free-tier object storage (Cloudflare R2 10GB free tier).
+- **Why here:** Zero `$0/mo` database bill, sub-millisecond local reads, and zero connection-pool headaches for 1 developer.
+- **Schema Migrations:** Run simple idempotent SQL migrations automatically on app boot.
 
 ## 2. Compute & Hosting
-- **Default Choice:** Containerized API service (Cloud Run / Fly.io / ECS) + CDN edge caching for static assets.
-- **Background Jobs:** Dedicated Redis + worker queue (BullMQ / Sidekiq) for emails, webhooks, and async retries.
+- **Flipped Choice:** Single modular monolith (one process) + static frontend on Cloudflare Pages / GitHub Pages (`$0/mo`).
+- **Background Jobs:** Skip Redis completely—use a lightweight `jobs` table inside SQLite polled every 5 seconds.
 
 ## 3. Client & Bundle Strategy
-- **Default Choice:** Modern SPA or SSR framework (Next.js / React) fetching live JSON from REST/GraphQL endpoints.
-- **Session State:** Short-lived JWTs + server-backed refresh tokens assuming reliable connectivity.
+- **Default Choice:** Lightweight SPA/HTML with zero paid API dependencies where possible.
+- **Session State:** Stateless signed HTTP-only cookies (zero session store needed).
 
 ## 4. Observability
-- **Default Choice:** Hosted error tracking (Sentry) + centralized log/trace aggregation (Datadog / Grafana Cloud).
+- **Flipped Choice:** Structured JSON logs to stdout + free external healthcheck ping (UptimeRobot / BetterStack free tier).

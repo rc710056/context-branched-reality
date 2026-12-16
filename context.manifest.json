@@ -1,13 +1,38 @@
 {
   "schema_version": "1.0.0",
-  "branch": "main",
-  "title": "Baseline Funded SaaS Team",
+  "branch": "ctx/solo-zero-budget",
+  "title": "Solo Developer · $0/mo Infra · Nights & Weekends",
   "constraints": {
-    "team_size": "4-8 engineers",
-    "monthly_infra_budget_usd": 1200,
-    "network_assumption": "Reliable broadband (low latency, always online)",
-    "compliance_tier": "Standard commercial SaaS (GDPR/basic SOC2-ready)",
-    "on_call_capacity": "Rotating 4-person weekday + alert escalation"
+    "team_size": "1 solo developer",
+    "monthly_infra_budget_usd": 0,
+    "network_assumption": "Standard broadband",
+    "compliance_tier": "Indie MVP / consumer tool",
+    "on_call_capacity": "Zero 24/7 on-call (sleeping nights & day job)"
   },
-  "flipped_rules": []
+  "flipped_rules": [
+    {
+      "area": "Database",
+      "baseline_rule": "Managed PostgreSQL + read replicas",
+      "flipped_rule": "Single-file SQLite (WAL mode) + automated Litestream backup to free-tier R2/B2",
+      "why_context_forces_flip": "Zero fixed monthly DB bill and zero connection-pool/cluster maintenance for 1 person."
+    },
+    {
+      "area": "Compute & Queues",
+      "baseline_rule": "Containerized microservices + dedicated Redis + BullMQ workers",
+      "flipped_rule": "Single modular monolith on free-tier edge/VPS + SQLite-backed job table",
+      "why_context_forces_flip": "Every extra moving container or Redis instance doubles debugging hours and breaks $0 budget."
+    },
+    {
+      "area": "Observability & On-Call",
+      "baseline_rule": "Datadog + Sentry + PagerDuty 5xx alerts",
+      "flipped_rule": "Structured stdout JSON logs + free UptimeRobot ping + graceful maintenance banner",
+      "why_context_forces_flip": "1 person cannot run 24/7 PagerDuty without burning out in 3 weeks."
+    },
+    {
+      "area": "Support",
+      "baseline_rule": "Shared Intercom/HelpScout inbox",
+      "flipped_rule": "Public GitHub Issues + self-serve FAQ + async email",
+      "why_context_forces_flip": "Live chat expectations kill solo deep-work shipping blocks."
+    }
+  ]
 }
