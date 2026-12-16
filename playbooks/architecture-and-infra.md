@@ -1,17 +1,17 @@
-# Architecture & Infrastructure Reality
+# Architecture & Infrastructure Reality (`ctx/high-compliance-fintech`)
 
 ## 1. Primary Database & Storage
-- **Default Choice:** Managed PostgreSQL (e.g., RDS / Neon / Supabase Pro) with automated daily snapshots and read replicas when needed.
-- **Why here:** With 4–8 devs and a `$1,200/mo` infra budget, paying for managed failover saves engineering hours.
-- **Schema Migrations:** Run zero-downtime forward-only SQL migrations in CI before deploying app containers.
+- **Flipped Choice:** Isolated PostgreSQL inside private VPC with strict **append-only double-entry ledger tables** (database triggers block `UPDATE` and `DELETE` on posted transactions).
+- **Why here:** Every cent must reconcile to zero across debits and credits; auditors require tamper-evident lineage.
+- **Schema Migrations:** Two-person reviewed SQL migrations with automated rollback rehearsal in an isolated staging VPC.
 
 ## 2. Compute & Hosting
-- **Default Choice:** Containerized API service (Cloud Run / Fly.io / ECS) + CDN edge caching for static assets.
-- **Background Jobs:** Dedicated Redis + worker queue (BullMQ / Sidekiq) for emails, webhooks, and async retries.
+- **Flipped Choice:** Private-subnet services behind mTLS/API Gateway + strictly allowlisted outbound settlement webhooks.
+- **Background Jobs:** Transactional Outbox pattern inside the same DB transaction as ledger writes (never fire-and-forget Redis jobs for money movement).
 
 ## 3. Client & Bundle Strategy
-- **Default Choice:** Modern SPA or SSR framework (Next.js / React) fetching live JSON from REST/GraphQL endpoints.
-- **Session State:** Short-lived JWTs + server-backed refresh tokens assuming reliable connectivity.
+- **Flipped Choice:** Strict Content-Security-Policy (CSP), Subresource Integrity (SRI), and zero third-party marketing/analytics scripts on authenticated pages.
+- **Session State:** Short-lived tokens + device binding + mandatory step-up MFA before transfers or bank changes.
 
 ## 4. Observability
-- **Default Choice:** Hosted error tracking (Sentry) + centralized log/trace aggregation (Datadog / Grafana Cloud).
+- **Flipped Choice:** PII-redacted structured logs shipped to immutable WORM audit storage (7-year retention) separate from app servers.

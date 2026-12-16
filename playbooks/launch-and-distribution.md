@@ -1,12 +1,12 @@
-# Launch & Distribution Reality
+# Launch & Distribution Reality (`ctx/high-compliance-fintech`)
 
 ## 1. Release Cadence
-- **Default Choice:** Continuous deployment to `staging`, automated end-to-end smoke suite, then promotion to `production` multiple times per week.
+- **Flipped Choice:** Scheduled release windows with signed Git tags, automated reconciliation invariant checks, and dual-signoff change tickets.
 
 ## 2. Pricing & Billing
-- **Default Choice:** Subscription tiers via Stripe Billing + webhooks + self-serve customer portal.
-- **Precision:** Standard currency formatting with Stripe-hosted tax and invoice handling.
+- **Flipped Choice:** Server-authoritative integer minor-unit math (`amount_minor_units`, `currency`, `fx_rate_snapshot`)—never trust client-calculated totals.
+- **Precision:** Explicit banker's rounding (`HALF_EVEN`) documented and tested across every fee calculation.
 
 ## 3. Analytics & Feedback
-- **Default Choice:** Product analytics SDK (PostHog / Amplitude) tracking funnel conversion and feature retention.
-- **Customer Support:** Shared support inbox (Intercom / HelpScout) staffed during business hours.
+- **Flipped Choice:** Zero third-party session replay or ad pixels—first-party anonymized funnel events only after PII stripping.
+- **Customer Support:** Role-scoped support console where agents see masked account tokens (last 4 digits only) with every view logged.

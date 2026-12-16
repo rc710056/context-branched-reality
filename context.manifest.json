@@ -1,13 +1,38 @@
 {
   "schema_version": "1.0.0",
-  "branch": "main",
-  "title": "Baseline Funded SaaS Team",
+  "branch": "ctx/high-compliance-fintech",
+  "title": "Regulated Fintech · Double-Entry & Strict Audit",
   "constraints": {
-    "team_size": "4-8 engineers",
-    "monthly_infra_budget_usd": 1200,
-    "network_assumption": "Reliable broadband (low latency, always online)",
-    "compliance_tier": "Standard commercial SaaS (GDPR/basic SOC2-ready)",
-    "on_call_capacity": "Rotating 4-person weekday + alert escalation"
+    "team_size": "6-15 engineers",
+    "monthly_infra_budget_usd": 4000,
+    "network_assumption": "Private VPC + isolated settlement webhooks",
+    "compliance_tier": "PCI-DSS / SOC2 Type II / Financial Regulator Audit",
+    "on_call_capacity": "24/7 primary + secondary escalation with runbooks"
   },
-  "flipped_rules": []
+  "flipped_rules": [
+    {
+      "area": "Data & Deletions",
+      "baseline_rule": "Soft-delete flags and mutable balance updates",
+      "flipped_rule": "Immutable append-only double-entry ledger (zero UPDATE/DELETE on financial rows)",
+      "why_context_forces_flip": "Auditors and reconciliation require reconstructing exact state at any historical millisecond."
+    },
+    {
+      "area": "Numeric Precision",
+      "baseline_rule": "Standard JSON floats / JS Number formatting",
+      "flipped_rule": "Integer minor-units (cents/paise) + explicit currency code + deterministic rounding rules",
+      "why_context_forces_flip": "IEEE-754 floating-point drift (0.1 + 0.2 !== 0.3) fails financial reconciliation."
+    },
+    {
+      "area": "Analytics & 3rd-Party Scripts",
+      "baseline_rule": "Standard PostHog/Amplitude/Intercom JS SDKs",
+      "flipped_rule": "Zero third-party client trackers; strict PII redaction & CSP headers at edge",
+      "why_context_forces_flip": "External scripts inside checkout/account pages create supply-chain & PII exfiltration liability."
+    },
+    {
+      "area": "PR & Release Controls",
+      "baseline_rule": "1 peer approval + fast CD to production",
+      "flipped_rule": "2-person approval (engineering + security/owner) + signed commits + immutable release tags",
+      "why_context_forces_flip": "Regulatory separation-of-duties forbids a single developer from writing and shipping financial code alone."
+    }
+  ]
 }
