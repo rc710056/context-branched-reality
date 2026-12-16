@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "branch": "main",
+  "title": "Baseline Funded SaaS Team",
+  "constraints": {
+    "team_size": "4-8 engineers",
+    "monthly_infra_budget_usd": 1200,
+    "network_assumption": "Reliable broadband (low latency, always online)",
+    "compliance_tier": "Standard commercial SaaS (GDPR/basic SOC2-ready)",
+    "on_call_capacity": "Rotating 4-person weekday + alert escalation"
+  },
+  "flipped_rules": []
+}
